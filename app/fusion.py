@@ -45,11 +45,25 @@ def fuse(responses, iou_threshold=IOU_THRESHOLD):
     Renvoie une liste de déchets :
     {"box", "label", "score", "bin", "decided_by", "votes": {service: (label, score)}}
     """
+    # Ne jamais mélanger les prédictions réelles et fictives.
+    # Si au moins un modèle réel répond, ignorer les services mock.
+    real_responses = [
+        resp for resp in responses
+        if resp.get("model") not in (None, "mock")
+    ]
+
+    if real_responses:
+        responses = real_responses
+
     # 1. Liste à plat, la plus spécialisée et la plus sûre d'abord.
     all_dets = []
+
     for resp in responses:
         for det in resp.get("detections", []):
-            all_dets.append({**det, "service": resp["service"]})
+            all_dets.append({
+                **det,
+                "service": resp["service"]
+            })
     all_dets.sort(key=lambda d: (PRIORITY.get(d["service"], 99), -d["score"]))
 
     # 2. Groupes : chaque détection rejoint le premier groupe dont la boîte
