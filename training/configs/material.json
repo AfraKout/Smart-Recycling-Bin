@@ -2,15 +2,13 @@
   "service": "material-service",
   "dataset": "Trash Detection Dataset (Mendeley)",
   "classes": ["carton", "papier", "plastique", "metal", "verre"],
-  "source_classes": ["BIODEGRADABLE", "CARDBOARD", "GLASS", "METAL", "PAPER", "PLASTIC", "ALL"],
+  "source_classes": ["BIODEGRADABLE", "CARDBOARD", "GLASS", "METAL", "PAPER", "PLASTIC"],
   "remap": {
     "BIODEGRADABLE": null,
-    "ALL": null,
     "CARDBOARD": "carton",
     "PAPER": "papier",
     "PLASTIC": "plastique",
     "METAL": "metal",
     "GLASS": "verre"
-  },
-  "_a_verifier": "source_classes doit suivre EXACTEMENT l'ordre des indices du dataset (fichier data.yaml / classes.txt). Lancer training/check_dataset.py pour vérifier."
+  }
 }
