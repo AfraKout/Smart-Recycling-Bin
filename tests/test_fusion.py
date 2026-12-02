@@ -51,3 +51,57 @@ def test_deux_dechets_separes():
 
 def test_service_en_panne():
     assert fuse([]) == []
+
+
+def test_real_model_wins_over_mock():
+    real = resp(
+        "recycle-service",
+        ([0, 0, 100, 100], "organique", 0.8),
+    )
+    real["model"] = "fasterrcnn_mobilenet_v3"
+
+    mock = resp(
+        "bottle-service",
+        ([0, 0, 100, 100], "bouteille_verre", 0.99),
+        ([200, 200, 300, 300], "bouteille_pet", 0.95),
+    )
+
+    objs = fuse([real, mock])
+
+    assert len(objs) == 1
+    assert objs[0]["label"] == "organique"
+    assert objs[0]["bin"] == "marron"
+    assert objs[0]["decided_by"] == "recycle-service"
+
+
+def test_real_model_without_detections_ignores_mock():
+    real = resp("recycle-service")
+    real["model"] = "fasterrcnn_mobilenet_v3"
+
+    mock = resp(
+        "bottle-service",
+        ([0, 0, 100, 100], "bouteille_verre", 0.99),
+    )
+
+    assert fuse([real, mock]) == []
+
+
+def test_all_real_models_keep_specialization_priority():
+    material = resp(
+        "material-service",
+        ([0, 0, 100, 100], "plastique", 0.95),
+    )
+
+    bottle = resp(
+        "bottle-service",
+        ([0, 0, 100, 100], "bouteille_verre", 0.7),
+    )
+
+    material["model"] = "fasterrcnn_mobilenet_v3"
+    bottle["model"] = "fasterrcnn_mobilenet_v3"
+
+    objs = fuse([material, bottle])
+
+    assert len(objs) == 1
+    assert objs[0]["bin"] == "vert"
+    assert objs[0]["decided_by"] == "bottle-service"
