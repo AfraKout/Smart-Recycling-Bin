@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+# Modèles et données : trop lourds pour Git -> Google Drive
+*.pth
+data/*
+!data/.gitkeep
+runs/
+check/
+resultats/

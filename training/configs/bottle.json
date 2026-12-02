@@ -1,0 +1,13 @@
+{
+  "service": "bottle-service",
+  "dataset": "Drinking Waste Classification (Kaggle)",
+  "classes": ["canette_alu", "bouteille_pet", "bouteille_verre", "bouteille_lait_hdpe"],
+  "source_classes": ["AluCan", "Glass", "HDPEM", "PET"],
+  "remap": {
+    "AluCan": "canette_alu",
+    "Glass": "bouteille_verre",
+    "HDPEM": "bouteille_lait_hdpe",
+    "PET": "bouteille_pet"
+  },
+  "_a_verifier": "Vérifier l'ordre des indices 0..3 dans les .txt du dataset Kaggle (ouvrir quelques images avec training/check_dataset.py --show)."
+}

@@ -1,0 +1,22 @@
+# docker compose up --build   ->  page sur http://localhost:8501
+services:
+  material-service:
+    build: { context: ., dockerfile: services/material-service/Dockerfile }
+    ports: ["8001:8001"]
+    volumes: ["./services/material-service/model:/app/services/material-service/model"]
+  recycle-service:
+    build: { context: ., dockerfile: services/recycle-service/Dockerfile }
+    ports: ["8002:8002"]
+    volumes: ["./services/recycle-service/model:/app/services/recycle-service/model"]
+  bottle-service:
+    build: { context: ., dockerfile: services/bottle-service/Dockerfile }
+    ports: ["8003:8003"]
+    volumes: ["./services/bottle-service/model:/app/services/bottle-service/model"]
+  app:
+    build: { context: ., dockerfile: app/Dockerfile }
+    ports: ["8501:8501"]
+    environment:
+      MATERIAL_URL: http://material-service:8001
+      RECYCLE_URL: http://recycle-service:8002
+      BOTTLE_URL: http://bottle-service:8003
+    depends_on: [material-service, recycle-service, bottle-service]

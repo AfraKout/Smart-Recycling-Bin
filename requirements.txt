@@ -1,0 +1,13 @@
+# Tout le projet en local (services + page + entraînement + tests)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+requests>=2.31
+streamlit>=1.35
+torch>=2.2
+torchvision>=0.17
+torchmetrics>=1.3
+pycocotools>=2.0
+pytest>=8.0
+httpx>=0.27

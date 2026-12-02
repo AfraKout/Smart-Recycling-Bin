@@ -1,0 +1,15 @@
+{
+  "service": "recycle-service",
+  "dataset": "GARBAGE CLASSIFICATION 3 (Roboflow)",
+  "classes": ["organique", "recyclable"],
+  "source_classes": ["BIODEGRADABLE", "CARDBOARD", "GLASS", "METAL", "PAPER", "PLASTIC"],
+  "remap": {
+    "BIODEGRADABLE": "organique",
+    "CARDBOARD": "recyclable",
+    "GLASS": "recyclable",
+    "METAL": "recyclable",
+    "PAPER": "recyclable",
+    "PLASTIC": "recyclable"
+  },
+  "_a_verifier": "source_classes doit suivre EXACTEMENT l'ordre de 'names' dans le data.yaml exporté par Roboflow (format YOLO)."
+}
