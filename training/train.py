@@ -102,10 +102,12 @@ def main():
             loss_dict = model(images, targets)
             loss = sum(loss_dict.values())
             if not math.isfinite(loss.item()):
-                print("Perte infinie : vérifier les annotations ou baisser --lr"); sys.exit(1)
+                print(f"  perte infinie à l'itér {i} : lot ignoré")
+                continue
 
             optimizer.zero_grad()
             loss.backward()
+            torch.nn.utils.clip_grad_norm_(params, max_norm=10.0)  # évite les explosions
             optimizer.step()
 
             total += loss.item(); n += 1
