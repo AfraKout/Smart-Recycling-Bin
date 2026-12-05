@@ -1,0 +1,72 @@
+{
+  "split": "valid",
+  "images": {
+    "organic_01_banana_peel_on_tiles.jpg": {
+      "complete": true, "objects": {"1": {"name": "banana peel", "container": "none"}}
+    },
+    "organic_03_eaten_apple_core_on_blue_table.jpg": {
+      "complete": true, "objects": {"1": {"name": "apple core", "container": "none"}}
+    },
+    "organic_11_broken_white_eggshells_in_sink.jpg": {
+      "complete": true, "objects": {
+        "1": {"name": "eggshell", "container": "none"},
+        "2": {"name": "eggshell", "container": "none"},
+        "3": {"name": "eggshell", "container": "none"},
+        "4": {"name": "eggshell", "container": "none"}
+      }
+    },
+    "recyclable_01_compressed_aluminum_cans.jpg": {
+      "complete": false, "note": "Crowded bale with plastic and metal. Only the visible crushed drink cans on lines 10 and 13 were reviewed.",
+      "objects": {
+        "10": {"name": "crushed red drink can", "class": "metal", "container": "canette_alu"},
+        "13": {"name": "crushed black drink can", "class": "metal", "container": "canette_alu"}
+      }
+    },
+    "recyclable_04_empty_plastic_water_bottle.jpg": {
+      "complete": true, "objects": {"1": {"name": "water bottle", "container": "bouteille_pet"}}
+    },
+    "recyclable_05_flattened_cardboard_and_paper.jpg": {
+      "complete": false, "note": "Selected two unambiguous cardboard objects. Other sheets and unannotated objects are visible.",
+      "objects": {
+        "1": {"name": "flattened cardboard", "container": "none"},
+        "10": {"name": "cardboard box", "container": "none"}
+      }
+    },
+    "recyclable_11_empty_glass_jars_and_bottles.jpg": {
+      "complete": false, "note": "Selected two jars and the green bottle. Other overlapping objects are outside the review.",
+      "objects": {
+        "2": {"name": "glass jar", "container": "none"},
+        "5": {"name": "glass wine bottle", "container": "bouteille_verre"},
+        "8": {"name": "glass jar", "container": "none"}
+      }
+    },
+    "recyclable_15_crumpled_plastic_carrier_bags.jpg": {
+      "complete": true, "objects": {"1": {"name": "carrier bags as annotated", "container": "none"}}
+    },
+    "mixed_07_banana_peel_beside_aluminum_can.jpg": {
+      "complete": true, "objects": {
+        "1": {"name": "drink can", "class": "metal", "container": "canette_alu"},
+        "2": {"name": "banana peel", "container": "none"}
+      }
+    },
+    "mixed_16_leftover_food_in_aluminum_tray.jpg": {
+      "complete": true, "objects": {
+        "1": {"name": "aluminum food tray", "class": "metal", "container": "none"},
+        "2": {"name": "leftover food", "container": "none"},
+        "3": {"name": "leftover food", "container": "none"},
+        "4": {"name": "plastic condiment cup", "class": "plastique", "container": "none"}
+      }
+    },
+    "mixed_18_banana_peels_bags_and_plastic_bottles.jpg": {
+      "complete": false, "note": "Only two identifiable peels and the visible base of the blue bottle. Resin subtype is unverified.",
+      "objects": {
+        "1": {"name": "banana peel", "container": "none"},
+        "3": {"name": "banana peel", "container": "none"},
+        "11": {"name": "partially visible plastic bottle", "container": null}
+      }
+    },
+    "background_01_empty_white_kitchen_counters.jpg": {
+      "complete": true, "objects": {}
+    }
+  }
+}

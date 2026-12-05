@@ -1,17 +1,31 @@
 # docker compose up --build   ->  page sur http://localhost:8501
+x-service-health: &service-health
+  interval: 2s
+  timeout: 3s
+  retries: 30
+
 services:
   material-service:
     build: { context: ., dockerfile: services/material-service/Dockerfile }
     ports: ["8001:8001"]
     volumes: ["./services/material-service/model:/app/services/material-service/model"]
+    healthcheck:
+      <<: *service-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
   recycle-service:
     build: { context: ., dockerfile: services/recycle-service/Dockerfile }
     ports: ["8002:8002"]
     volumes: ["./services/recycle-service/model:/app/services/recycle-service/model"]
+    healthcheck:
+      <<: *service-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)"]
   bottle-service:
     build: { context: ., dockerfile: services/bottle-service/Dockerfile }
     ports: ["8003:8003"]
     volumes: ["./services/bottle-service/model:/app/services/bottle-service/model"]
+    healthcheck:
+      <<: *service-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=2)"]
   app:
     build: { context: ., dockerfile: app/Dockerfile }
     ports: ["8501:8501"]
@@ -19,4 +33,7 @@ services:
       MATERIAL_URL: http://material-service:8001
       RECYCLE_URL: http://recycle-service:8002
       BOTTLE_URL: http://bottle-service:8003
-    depends_on: [material-service, recycle-service, bottle-service]
+    depends_on:
+      material-service: { condition: service_healthy }
+      recycle-service: { condition: service_healthy }
+      bottle-service: { condition: service_healthy }

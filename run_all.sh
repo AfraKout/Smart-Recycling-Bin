@@ -3,10 +3,21 @@
 # Usage : ./run_all.sh            (depuis la racine du dépôt)
 set -e
 cd "$(dirname "$0")"
-trap 'echo; echo "Arrêt..."; kill 0' EXIT
 
-uvicorn app:app --app-dir services/material-service --port 8001 &
-uvicorn app:app --app-dir services/recycle-service  --port 8002 &
-uvicorn app:app --app-dir services/bottle-service   --port 8003 &
-sleep 2
-streamlit run app/streamlit_app.py --server.port 8501
+python_runner=python
+if [[ -z "${VIRTUAL_ENV:-}" && -x .venv/bin/python ]]; then
+    python_runner=.venv/bin/python
+fi
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
+export MKL_NUM_THREADS="${MKL_NUM_THREADS:-2}"
+
+pids=()
+trap 'if ((${#pids[@]})); then kill "${pids[@]}" 2>/dev/null || true; fi' EXIT
+"$python_runner" -m uvicorn app:app --app-dir services/material-service --host 127.0.0.1 --port 8001 &
+pids+=("$!")
+"$python_runner" -m uvicorn app:app --app-dir services/recycle-service --host 127.0.0.1 --port 8002 &
+pids+=("$!")
+"$python_runner" -m uvicorn app:app --app-dir services/bottle-service --host 127.0.0.1 --port 8003 &
+pids+=("$!")
+"$python_runner" -m app.service_health
+"$python_runner" -m streamlit run app/streamlit_app.py --server.port 8501
